@@ -161,6 +161,7 @@
     "N8N_DB_POSTGRESDB_USER": "n8n",
     "N8N_DB_POSTGRESDB_PASSWORD": "pass",
     "N8N_DEFAULT_BINARY_DATA_MODE": "filesystem",
+    "N8N_UNVERIFIED_PACKAGES_ENABLED": "true",
     "N8N_TRUSTED_HOSTS": "localhost",
     "N8N_WEBHOOK_URL": "http://localhost",
     "N8N_EDITOR_BASE_URL": "http://localhost",
