@@ -44,7 +44,7 @@ metadata:
   name: ${app_name}-openwebui
 spec:
   type: ClusterIP
-  clusterIP: 10.96.50.9
+  clusterIP: ${openwebui_ip}
   selector:
     app: ${app_name}-openwebui
   ports:
