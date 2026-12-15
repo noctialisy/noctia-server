@@ -164,7 +164,7 @@ metadata:
   name: ${app_name}-n8n
 spec:
   type: ClusterIP
-  clusterIP: 10.96.50.7
+  clusterIP: ${n8n_ip}
   selector:
     app: ${app_name}-n8n
   ports:
