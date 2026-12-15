@@ -30,7 +30,7 @@ spec:
       volumes:
         - name: qdrant-storage
           hostPath:
-            path: /opt/noctialisy/deploys/qdrant
+            path: ${target_deploy_path}/qdrant
 ---
 apiVersion: v1
 kind: Service
