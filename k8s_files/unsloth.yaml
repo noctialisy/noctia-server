@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unsloth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: unsloth
+  template:
+    metadata:
+      labels:
+        app: unsloth
+    spec:
+      containers:
+        - name: unsloth
+          image: ${unsloth_image}
+          ports:
+            - containerPort: 8000
+            - containerPort: 8888
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "2000m"
+              memory: "4G"
+          volumeMounts:
+            - name: unsloth-storage
+              mountPath: /opt/unsloth-studio
+            - name: unsloth-hf-storage
+              mountPath: /workspace/.cache/huggingface
+      volumes:
+        - name: unsloth-storage
+          hostPath:
+            path: ${target_deploy_path}/unsloth-data
+        - name: unsloth-hf-storage
+          hostPath:
+            path: ${target_deploy_path}/unsloth-hf-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unsloth
+spec:
+  type: ClusterIP
+  clusterIP: ${unsloth_ip}
+  selector:
+    app: unsloth
+  ports:
+    - name: "studio"
+      protocol: TCP
+      port: 8000
+      targetPort: 8000
+    - name: "jupiterlab"
+      protocol: TCP
+      port: 8888
+      targetPort: 8888

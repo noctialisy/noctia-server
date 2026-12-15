@@ -27,6 +27,7 @@
     "n8n_image": "n8nio/n8n:latest",
     "n8n_image_pgres": "postgres:16-alpine",
     "qdrant_image": "qdrant/qdrant:v1.13.4",
+    "unsloth_image": "unsloth/unsloth",
 
     "img_pull_sec": "your-k8s-sec-for-docker-registry",
 
@@ -46,6 +47,7 @@
     "kokoro_ip": "",
     "n8n_ip": "",
     "qdrant_ip": "",
+    "unsloth_ip": "",
 
     "ldap_enable": false,
     "apache_enable": false,
@@ -64,6 +66,7 @@
     "n8n_enable": false,
     "openwebui_enable": false,
     "kokoro_enable": false,
+    "unsloth_enable": false,
 
     "mariadb_root_pass": "pass",
 
