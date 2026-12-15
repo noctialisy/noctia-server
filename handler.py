@@ -30,6 +30,11 @@ def main():
                         target = settings['target']
                         settings['target_deploy_path'] = settings['target_deploy_path_protected']
                     
+                    # Replaces <ip_prefix>
+                    for setting in settings:
+                        if "_ip" in setting:
+                            settings[setting] = str(settings[setting]).replace("<ip_prefix>", settings['ip_prefix'])
+
                     # Import settings from settings.json
                     src = './k8s_files/'
                     trg = './k8s_deploys/'
