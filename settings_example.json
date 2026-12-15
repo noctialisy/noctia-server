@@ -1,10 +1,11 @@
 {
     "app_name": "noctia",
     "main_ip": "10.96.50.1",
-    "target": "rel",
-    "target_deploy_path": "/projects/deploys",
-    "target_deploy_path_local": "/projects/deploys_local",
-    "target_deploy_path_protected": "/projects/deploys",
+    "target": "base",
+    "target_deploy_path": "/opt/projects/deploys",
+    "target_deploy_path_local": "/opt/projects/deploys_local",
+    "target_deploy_path_protected": "/opt/projects/deploys",
+    "target_deploy_path_wsl": "/mnt/c/projects/deploys",
 
     "server_name": "kubernetes.docker.internal",
     "server_hostname": "kubernetes.docker.internal",

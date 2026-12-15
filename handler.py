@@ -14,15 +14,21 @@ def main():
             target = settings['target']
 
             for command in commands:
-                if command == "apply":
-                    subprocess.run('kubectl apply -f ./k8s_deploys')
-                    exit()
-
-                if command == "delete":
-                    subprocess.run('kubectl delete -f ./k8s_deploys')
-                    exit()
-
                 if "build" in command:
+                    if "wsl" in command:
+                        settings['target'] = "wsl"
+                        target = settings['target']
+                        settings['target_deploy_path'] = settings['target_deploy_path_wsl']
+
+                    if "local" in command:
+                        settings['target'] = "local"
+                        target = settings['target']
+                        settings['target_deploy_path'] = settings['target_deploy_path_local']
+
+                    if "protected" in command:
+                        settings['target'] = "protected"
+                        target = settings['target']
+                        settings['target_deploy_path'] = settings['target_deploy_path_protected']
                     
                     # Import settings from settings.json
                     src = './k8s_files/'
@@ -93,22 +99,6 @@ def main():
 
                             for key in settings.keys():
                                 filedata = filedata.replace('${' + key + '}', str(settings[key]))
-
-                            # Replace the target strings
-                            #filedata = filedata.replace('${app_name}', name)
-                            #filedata = filedata.replace('${ip_address}', ip)
-                            #filedata = filedata.replace('${ldap_ip}', settings['ldap_ip'])
-                            #filedata = filedata.replace('${apache_ip}', settings['apache_ip'])
-                            #filedata = filedata.replace('${mariadb_ip}', settings['mariadb_ip'])
-                            #filedata = filedata.replace('${wiki_ip}', settings['wiki_ip'])
-                            #filedata = filedata.replace('${shlink_ip}', settings['shlink_ip'])
-                            #filedata = filedata.replace('${owncast_ip}', settings['owncast_ip'])
-                            #filedata = filedata.replace('${jellyfin_ip}', settings['jellyfin_ip'])
-                            #filedata = filedata.replace('${server_hostname}', server_hostname)
-                            #filedata = filedata.replace('${target_deploy_path}', target_deploy_path)
-                            #filedata = filedata.replace('${web_image}', web_image)
-                            #filedata = filedata.replace('${mysql_image}', mysql_image)
-                            #filedata = filedata.replace('${ldap_image}', ldap_image)
 
                         # Write changes to file
                         with open(os.path.join(trg,fname), 'w', encoding="utf-8") as file:

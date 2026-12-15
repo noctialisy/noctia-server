@@ -36,7 +36,7 @@ spec:
       volumes:
         - name: storage
           hostPath:
-            path: ${target_deploy_path_local}/openwebui
+            path: ${target_deploy_path}/openwebui
 ---
 apiVersion: v1
 kind: Service

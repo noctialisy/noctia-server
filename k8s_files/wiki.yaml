@@ -212,11 +212,11 @@ spec:
 
       - name: ${app_name}-wiki-images
         hostPath:
-          path: /projects/deploys/${app_name}-wiki-images
+          path: ${target_deploy_path}/${app_name}-wiki-images
 
       - name: ${app_name}-wiki-shares
         hostPath:
-          path: /projects/deploys/${app_name}-wiki-shares
+          path: ${target_deploy_path}/${app_name}-wiki-shares
       
       imagePullSecrets:
         - name: ${img_pull_sec}

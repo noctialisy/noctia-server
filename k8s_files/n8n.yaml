@@ -54,7 +54,7 @@ spec:
       volumes:
         - name: postgres-storage
           hostPath:
-            path: "${target_deploy_path_local}/noctia-n8n"
+            path: "${target_deploy_path}/noctia-n8n"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -145,7 +145,7 @@ spec:
       volumes:
         - name: n8n-storage
           hostPath:
-            path: "${target_deploy_path_local}/noctia-n8n"
+            path: "${target_deploy_path}/noctia-n8n"
 ---
 apiVersion: v1
 kind: Service
