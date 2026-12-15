@@ -27,8 +27,8 @@ spec:
               cpu: "50m"
               memory: "128M"
             limits:
-              cpu: "1000m"
-              memory: "512M"
+              cpu: "1500m"
+              memory: "2G"
           volumeMounts:
             - name: storage
               mountPath: /app/backend/data
