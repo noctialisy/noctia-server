@@ -13,68 +13,73 @@ data:
     stream {
         # Wiki
         server {
-          listen 30000;
-          proxy_pass <ip_prefix>.5:80;
+          listen 20000;
+          proxy_pass ${ip_prefix}.5:80;
         }
         # Unsloth 
         server {
-          listen 30001;
-          proxy_pass <ip_prefix>.18:8000;
+          listen 20001;
+          proxy_pass 127.0.0.1:8000;
         }
         # Unsloth 2 
         server {
-          listen 30002;
-          proxy_pass <ip_prefix>.18:8888;
+          listen 20002;
+          proxy_pass 127.0.0.1:8888;
         }
         # DB
         server {
-          listen 30003;
-          proxy_pass <ip_prefix>.4:3306;
+          listen 20003;
+          proxy_pass ${ip_prefix}.4:3306;
         }
         # Jelly
         server {
-          listen 30004;
-          proxy_pass <ip_prefix>.8:8096;
+          listen 20004;
+          proxy_pass ${ip_prefix}.8:8096;
         }
         # Comfy
         server {
-            listen 30005;
+            listen 20005;
             proxy_pass 127.0.0.1:8188;
         }
         # Silly
         server {
-            listen 30006;
+            listen 20006;
             proxy_pass 127.0.0.1:8000;
         }
         # Shlink
         server {
-            listen 30007;
-            proxy_pass <ip_prefix>.6:8080;
+            listen 20007;
+            proxy_pass ${ip_prefix}.6:8080;
         }
         # SearXNG
         server {
-            listen 30008;
-            proxy_pass <ip_prefix>.13:8080;
+            listen 20008;
+            proxy_pass ${ip_prefix}.13:8080;
         }
         # Qdrant
         server {
-            listen 30009;
-            proxy_pass <ip_prefix>.17:30010;
+            listen 20009;
+            proxy_pass ${ip_prefix}.17:20010;
         }
         # N8N
         server {
-            listen 30010;
-            proxy_pass <ip_prefix>.16:5678;
+            listen 20010;
+            proxy_pass ${ip_prefix}.16:5678;
         }
         # OpenWebUI
         server {
-            listen 30011;
-            proxy_pass <ip_prefix>.14:8080;
+            listen 20011;
+            proxy_pass ${ip_prefix}.14:8080;
         }
         # Seafile
         server {
-            listen 30012;
-            proxy_pass <ip_prefix>.11:80;
+            listen 20012;
+            proxy_pass ${ip_prefix}.11:80;
+        }
+        # Llama-Swap
+        server {
+            listen 20013;
+            proxy_pass 127.0.0.1:8080;
         }
 
     }
@@ -119,19 +124,20 @@ spec:
         - name: nginx
           image: ${nginx_image}
           ports:
-            - containerPort: 30000
-            - containerPort: 30001
-            - containerPort: 30002
-            - containerPort: 30003
-            - containerPort: 30004
-            - containerPort: 30005
-            - containerPort: 30006
-            - containerPort: 30007
-            - containerPort: 30008
-            - containerPort: 30009
-            - containerPort: 30010
-            - containerPort: 30011
-            - containerPort: 30012
+            - containerPort: 20000
+            - containerPort: 20001
+            - containerPort: 20002
+            - containerPort: 20003
+            - containerPort: 20004
+            - containerPort: 20005
+            - containerPort: 20006
+            - containerPort: 20007
+            - containerPort: 20008
+            - containerPort: 20009
+            - containerPort: 20010
+            - containerPort: 20011
+            - containerPort: 20012
+            - containerPort: 20013
           volumeMounts:
             - name: nginx-config
               mountPath: /etc/nginx/nginx.conf
@@ -147,79 +153,63 @@ metadata:
   name: noctia-gateway
   namespace: default
 spec:
+  type: NodePort
+  selector:
+    app: nginx-gateway
   ports:
-    - name: app-30000
-      port: 30000
-      targetPort: 30000
-    - name: app-30001
-      port: 30001
-      targetPort: 30001
-    - name: app-30002
-      port: 30002
-      targetPort: 30002
-    - name: app-30003
-      port: 30003
-      targetPort: 30003
-    - name: app-30004
-      port: 30004
-      targetPort: 30004
-    - name: app-30005
-      port: 30005
-      targetPort: 30005
-    - name: app-30006
-      port: 30006
-      targetPort: 30006
-    - name: app-30007
-      port: 30007
-      targetPort: 30007
-    - name: app-30008
-      port: 30008
-      targetPort: 30008
-    - name: app-30009
-      port: 30009
-      targetPort: 30009
-    - name: app-30010
-      port: 30010
-      targetPort: 30010
-    - name: app-30011
-      port: 30011
-      targetPort: 30011
-    - name: app-30012
-      port: 30012
-      targetPort: 30012
----
-apiVersion: v1
-kind: Endpoints
-metadata:
-  name: noctia-gateway
-  namespace: default
-subsets:
-  - addresses:
-      - ip: ${ip_prefix}.100
-    ports:
-      - name: app-30000
-        port: 30000
-      - name: app-30001
-        port: 30001
-      - name: app-30002
-        port: 30002
-      - name: app-30003
-        port: 30003
-      - name: app-30004
-        port: 30004
-      - name: app-30005
-        port: 30005
-      - name: app-30006
-        port: 30006
-      - name: app-30007
-        port: 30007
-      - name: app-30008
-        port: 30008
-      - name: app-30009
-        port: 30009
-      - name: app-30010
-        port: 30010
-      - name: app-30011
-        port: 30011
-      - name: app-30012
-        port: 30012
+    - name: app-20000
+      port: 20000
+      targetPort: 20000
+      nodePort: 30000
+    - name: app-20001
+      port: 20001
+      targetPort: 20001
+      nodePort: 30001
+    - name: app-20002
+      port: 20002
+      targetPort: 20002
+      nodePort: 30002
+    - name: app-20003
+      port: 20003
+      targetPort: 20003
+      nodePort: 30003
+    - name: app-20004
+      port: 20004
+      targetPort: 20004
+      nodePort: 30004
+    - name: app-20005
+      port: 20005
+      targetPort: 20005
+      nodePort: 30005
+    - name: app-20006
+      port: 20006
+      targetPort: 20006
+      nodePort: 30006
+    - name: app-20007
+      port: 20007
+      targetPort: 20007
+      nodePort: 30007
+    - name: app-20008
+      port: 20008
+      targetPort: 20008
+      nodePort: 30008
+    - name: app-20009
+      port: 20009
+      targetPort: 20009
+      nodePort: 30009
+    - name: app-20010
+      port: 20010
+      targetPort: 20010
+      nodePort: 30010
+    - name: app-20011
+      port: 20011
+      targetPort: 20011
+      nodePort: 30011
+    - name: app-20012
+      port: 20012
+      targetPort: 20012
+      nodePort: 30012
+    - name: app-20013
+      port: 20013
+      targetPort: 20013
+      nodePort: 30013
