@@ -1,0 +1,225 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-gateway-conf
+  namespace: default
+data:
+  nginx.conf: |
+    worker_processes auto;
+    events {
+        worker_connections 1024;
+    }
+
+    stream {
+        # Wiki
+        server {
+          listen 30000;
+          proxy_pass <ip_prefix>.5:80;
+        }
+        # Unsloth 
+        server {
+          listen 30001;
+          proxy_pass <ip_prefix>.18:8000;
+        }
+        # Unsloth 2 
+        server {
+          listen 30002;
+          proxy_pass <ip_prefix>.18:8888;
+        }
+        # DB
+        server {
+          listen 30003;
+          proxy_pass <ip_prefix>.4:3306;
+        }
+        # Jelly
+        server {
+          listen 30004;
+          proxy_pass <ip_prefix>.8:8096;
+        }
+        # Comfy
+        server {
+            listen 30005;
+            proxy_pass 127.0.0.1:8188;
+        }
+        # Silly
+        server {
+            listen 30006;
+            proxy_pass 127.0.0.1:8000;
+        }
+        # Shlink
+        server {
+            listen 30007;
+            proxy_pass <ip_prefix>.6:8080;
+        }
+        # SearXNG
+        server {
+            listen 30008;
+            proxy_pass <ip_prefix>.13:8080;
+        }
+        # Qdrant
+        server {
+            listen 30009;
+            proxy_pass <ip_prefix>.17:30010;
+        }
+        # N8N
+        server {
+            listen 30010;
+            proxy_pass <ip_prefix>.16:5678;
+        }
+        # OpenWebUI
+        server {
+            listen 30011;
+            proxy_pass <ip_prefix>.14:8080;
+        }
+        # Seafile
+        server {
+            listen 30012;
+            proxy_pass <ip_prefix>.11:80;
+        }
+
+    }
+
+    http {
+        include       /etc/nginx/mime.types;
+        default_type  application/octet-stream;
+        sendfile      on;
+
+        # Required so NGINX resolves Kubernetes Service DNS dynamically
+        resolver ${ip_prefix}.10 valid=10s;
+
+        # 1. INBOUND: Outside / LAN -> Kubernetes Pod
+        #<gateway_in_server_directives>
+        
+
+        # 2. OUTBOUND BRIDGE: Kubernetes Pods -> Host Services
+        #<gateway_out_server_directives>
+        
+
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-gateway
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-gateway
+  template:
+    metadata:
+      labels:
+        app: nginx-gateway
+    spec:
+      hostNetwork: true
+      # Critical: allows hostNetwork pod to still resolve *.svc.cluster.local DNS
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+        - name: nginx
+          image: ${nginx_image}
+          ports:
+            - containerPort: 30000
+            - containerPort: 30001
+            - containerPort: 30002
+            - containerPort: 30003
+            - containerPort: 30004
+            - containerPort: 30005
+            - containerPort: 30006
+            - containerPort: 30007
+            - containerPort: 30008
+            - containerPort: 30009
+            - containerPort: 30010
+            - containerPort: 30011
+            - containerPort: 30012
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: nginx-gateway-conf
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: noctia-gateway
+  namespace: default
+spec:
+  ports:
+    - name: app-30000
+      port: 30000
+      targetPort: 30000
+    - name: app-30001
+      port: 30001
+      targetPort: 30001
+    - name: app-30002
+      port: 30002
+      targetPort: 30002
+    - name: app-30003
+      port: 30003
+      targetPort: 30003
+    - name: app-30004
+      port: 30004
+      targetPort: 30004
+    - name: app-30005
+      port: 30005
+      targetPort: 30005
+    - name: app-30006
+      port: 30006
+      targetPort: 30006
+    - name: app-30007
+      port: 30007
+      targetPort: 30007
+    - name: app-30008
+      port: 30008
+      targetPort: 30008
+    - name: app-30009
+      port: 30009
+      targetPort: 30009
+    - name: app-30010
+      port: 30010
+      targetPort: 30010
+    - name: app-30011
+      port: 30011
+      targetPort: 30011
+    - name: app-30012
+      port: 30012
+      targetPort: 30012
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: noctia-gateway
+  namespace: default
+subsets:
+  - addresses:
+      - ip: ${ip_prefix}.100
+    ports:
+      - name: app-30000
+        port: 30000
+      - name: app-30001
+        port: 30001
+      - name: app-30002
+        port: 30002
+      - name: app-30003
+        port: 30003
+      - name: app-30004
+        port: 30004
+      - name: app-30005
+        port: 30005
+      - name: app-30006
+        port: 30006
+      - name: app-30007
+        port: 30007
+      - name: app-30008
+        port: 30008
+      - name: app-30009
+        port: 30009
+      - name: app-30010
+        port: 30010
+      - name: app-30011
+        port: 30011
+      - name: app-30012
+        port: 30012
